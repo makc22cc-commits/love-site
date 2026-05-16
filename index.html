@@ -1,0 +1,551 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Anastasia ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: #050505;
+            font-family: 'JetBrains Mono', monospace;
+            color: white;
+            animation: bgMove 8s ease infinite alternate;
+        }
+
+            /* background */
+
+            body::before {
+                content: '';
+                position: fixed;
+                inset: 0;
+                background: radial-gradient( circle at center, rgba(255,0,100,.12), transparent 65%);
+            }
+
+        /* start */
+
+        #start {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .card {
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.08);
+            backdrop-filter: blur(14px);
+            border-radius: 28px;
+            padding: 45px;
+            text-align: center;
+            box-shadow: 0 0 35px rgba(255,0,100,.15);
+        }
+
+        h1 {
+            font-size: 44px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px crimson;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            border: none;
+            padding: 14px 32px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono';
+            font-size: 18px;
+            transition: .25s;
+        }
+
+        #yes {
+            background: linear-gradient( 45deg, #ff0055, #ff4d88);
+            color: white;
+            box-shadow: 0 0 18px rgba(255,0,100,.35);
+        }
+
+            #yes:hover {
+                transform: scale(1.05);
+            }
+
+        #no {
+            background: #252525;
+            color: white;
+        }
+
+        canvas {
+            position: absolute;
+            inset: 0;
+        }
+
+        /* center */
+
+        #centerContent {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            text-align: center;
+            z-index: 5;
+            opacity: 0;
+            transition: 1.5s;
+        }
+
+            #centerContent h2 {
+                font-size: 72px;
+                font-weight: 700;
+                letter-spacing: 4px;
+                color: #ff5c93;
+                text-shadow: 0 0 10px #ff0055, 0 0 25px #ff0055;
+                margin-bottom: 25px;
+                white-space: nowrap;
+                overflow: hidden;
+                border-right: 4px solid #ff5c93;
+                width: 0;
+                animation: typing 3s steps(18,end) forwards, blink .7s infinite;
+            }
+
+        .heart {
+            display: inline-block;
+            animation: pulse .8s infinite;
+        }
+
+        /* photo */
+
+        #mainPhoto {
+            width: 360px;
+            border-radius: 24px;
+            box-shadow: 0 0 30px rgba(255,0,100,.35);
+            border: 2px solid rgba(255,255,255,.12);
+        }
+
+        /* corner photos */
+
+        .cornerPhoto {
+            position: absolute;
+            width: 120px;
+            border-radius: 18px;
+            opacity: 0;
+            transition: 1.5s ease;
+            box-shadow: 0 0 25px rgba(255,0,100,.25);
+            border: 2px solid rgba(255,255,255,.1);
+        }
+
+        .topLeft {
+            top: 40px;
+            left: 40px;
+            transform: rotate(-8deg);
+        }
+
+        .topRight {
+            top: 40px;
+            right: 40px;
+            transform: rotate(8deg);
+        }
+
+        .bottomLeft {
+            bottom: 40px;
+            left: 40px;
+            transform: rotate(8deg);
+        }
+
+        .bottomRight {
+            bottom: 40px;
+            right: 40px;
+            transform: rotate(-8deg);
+        }
+
+        /* animations */
+
+        @keyframes typing {
+
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        @keyframes pulse {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bgMove {
+
+            from {
+                background: #050505;
+            }
+
+            to {
+                background: #12000a;
+            }
+        }
+
+        /* mobile */
+
+        @media(max-width:768px) {
+
+            #centerContent h2 {
+                font-size: 42px;
+            }
+
+            #mainPhoto {
+                width: 240px;
+            }
+
+            .cornerPhoto {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="start">
+
+        <div class="card">
+
+            <h1>Do you love me?</h1>
+
+            <div class="buttons">
+
+                <button id="yes">
+                    Yes ❤️
+                </button>
+
+                <button id="no">
+                    No 😈
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <div id="centerContent">
+
+        <h2>
+            Anastasia
+            <span class="heart"> ❤</span>
+        </h2>
+
+        <img id="mainPhoto"
+             src="photo.jpg">
+
+    </div>
+
+    <img src="photo.jpg"
+         class="cornerPhoto topLeft">
+
+    <img src="photo.jpg"
+         class="cornerPhoto topRight">
+
+    <img src="photo.jpg"
+         class="cornerPhoto bottomLeft">
+
+    <img src="photo.jpg"
+         class="cornerPhoto bottomRight">
+
+    <script>
+
+        const canvas =
+            document.getElementById(
+                'canvas'
+            );
+
+        const ctx =
+            canvas.getContext(
+                '2d'
+            );
+
+        let W =
+            canvas.width =
+            window.innerWidth;
+
+        let H =
+            canvas.height =
+            window.innerHeight;
+
+        const particles = [];
+
+        const COUNT =
+            window.innerWidth < 768
+                ? 170
+                : 320;
+
+        const TEXT =
+            'I Love You';
+
+        let exploded = false;
+
+        /* heart */
+
+        function heartShape(t) {
+
+            return {
+
+                x:
+                    16 * Math.pow(
+                        Math.sin(t), 3),
+
+                y:
+                    -(13 * Math.cos(t)
+                        - 5 * Math.cos(2 * t)
+                        - 2 * Math.cos(3 * t)
+                        - Math.cos(4 * t))
+            };
+        }
+
+        /* create */
+
+        function createParticles() {
+
+            particles.length = 0;
+
+            for (let i = 0; i < COUNT; i++) {
+
+                const t =
+                    (i / COUNT)
+                    * Math.PI * 2;
+
+                const h =
+                    heartShape(t);
+
+                particles.push({
+
+                    x:
+                        Math.random() * W,
+
+                    y:
+                        Math.random() * H,
+
+                    tx:
+                        W / 2 + h.x * 16,
+
+                    ty:
+                        H / 2 - 20 + h.y * 16,
+
+                    ox:
+                        Math.random() * W,
+
+                    oy:
+                        Math.random() * H,
+
+                    speed:
+                        Math.random()
+                        * .015 + .02
+                });
+            }
+        }
+
+        let progress = 0;
+
+        /* animation */
+
+        function animate() {
+
+            ctx.clearRect(
+                0, 0, W, H
+            );
+
+            progress =
+                Math.min(
+                    progress + 0.002,
+                    1
+                );
+
+            ctx.fillStyle =
+                '#ff0055';
+
+            ctx.font =
+                '15px JetBrains Mono';
+
+            ctx.shadowBlur = 12;
+
+            ctx.shadowColor =
+                '#ff0055';
+
+            for (let i = 0; i < particles.length; i++) {
+
+                const p =
+                    particles[i];
+
+                p.x +=
+                    (p.tx - p.x)
+                    * p.speed
+                    * progress;
+
+                p.y +=
+                    (p.ty - p.y)
+                    * p.speed
+                    * progress;
+
+                ctx.fillText(
+                    TEXT,
+                    p.x,
+                    p.y
+                );
+            }
+
+            requestAnimationFrame(
+                animate
+            );
+        }
+
+        /* explode */
+
+        function explodeHeart() {
+
+            exploded = true;
+
+            particles.forEach(p => {
+
+                p.tx =
+                    p.ox;
+
+                p.ty =
+                    p.oy;
+
+                p.speed =
+                    Math.random()
+                    * .02 + .01;
+            });
+        }
+
+        /* reveal */
+
+        function showFinal() {
+
+            const center =
+                document.getElementById(
+                    'centerContent'
+                );
+
+            center.style.opacity = 1;
+
+            document
+                .querySelectorAll(
+                    '.cornerPhoto'
+                )
+                .forEach((img, i) => {
+
+                    setTimeout(() => {
+
+                        img.style.opacity = .9;
+
+                    }, i * 200);
+                });
+        }
+
+        /* yes */
+
+        document
+            .getElementById(
+                'yes'
+            ).onclick = () => {
+
+                document
+                    .getElementById(
+                        'start'
+                    ).style.display =
+                    'none';
+
+                createParticles();
+
+                animate();
+
+                setTimeout(
+                    showFinal,
+                    5000
+                );
+
+                /* explode after */
+
+                setTimeout(
+                    explodeHeart,
+                    9500
+                );
+            };
+
+        /* no button */
+
+        document
+            .getElementById(
+                'no'
+            ).onmouseover = (e) => {
+
+                e.target.style.position =
+                    'absolute';
+
+                e.target.style.left =
+                    Math.random()
+                    * (W - 120)
+                    + 'px';
+
+                e.target.style.top =
+                    Math.random()
+                    * (H - 80)
+                    + 'px';
+            };
+
+        /* resize */
+
+        window.onresize = () => {
+
+            W =
+                canvas.width =
+                window.innerWidth;
+
+            H =
+                canvas.height =
+                window.innerHeight;
+
+            createParticles();
+        };
+
+    </script>
+
+</body>
+</html>
